@@ -251,6 +251,25 @@ main.wide-main {
   margin-top: 0;
 }
 
+.about-brief {
+  margin-top: 1rem;
+}
+
+.about-brief .button-link {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .about-intro-copy {
+    position: relative;
+  }
+
+  .about-brief {
+    position: absolute;
+    width: 100%;
+  }
+}
+
 .about-portrait {
   aspect-ratio: 4 / 5;
   flex: 0 0 280px;
