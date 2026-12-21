@@ -254,7 +254,7 @@ main.wide-main {
 .about-brief {
   margin-top: 1rem;
   /* The following heading already supplies 3.25rem of the section gap. */
-  padding-bottom: max(0px, calc(var(--section-space) - 3.25rem));
+  padding-bottom: max(0px, calc((var(--section-space) - 3.25rem) / 2));
 }
 
 .about-brief .button-link {
