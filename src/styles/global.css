@@ -253,6 +253,8 @@ main.wide-main {
 
 .about-brief {
   margin-top: 1rem;
+  /* The following heading already supplies 3.25rem of the section gap. */
+  padding-bottom: max(0px, calc(var(--section-space) - 3.25rem));
 }
 
 .about-brief .button-link {
@@ -262,11 +264,6 @@ main.wide-main {
 @media (min-width: 768px) {
   .about-intro-copy {
     position: relative;
-  }
-
-  .about-brief {
-    position: absolute;
-    width: 100%;
   }
 }
 
