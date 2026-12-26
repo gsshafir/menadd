@@ -8,7 +8,7 @@ export const nav = [
   { href: "/work/", label: "Work" },
   { href: "/investors/", label: "For investors" },
   { href: "/library/", label: "Library" },
-  { href: "/assessment/structure/", label: "Structure check" },
+  { href: "/tools/", label: "Tools" },
   { href: "/about/", label: "About" }
 ];
 

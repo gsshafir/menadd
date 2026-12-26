@@ -29,169 +29,171 @@ const application = {
     </div>
 
     <div class="tool">
-      <form class="in" id="form" autocomplete="off">
-        <p class="s m" style="margin-bottom: 8px">Start from an example, then type your own terms. Sample numbers.</p>
-        <div class="pre" id="presets"></div>
-        <fieldset>
-          <legend>The two offers</legend>
-          <div class="r hd">
-            <span></span>
-            <span class="A">Offer A</span>
-            <span class="B">Offer B</span>
-          </div>
-          <div class="r">
-            <span>Pre-money valuation</span>
-            <label class="f">
-              <i>$</i>
-              <input id="a-pre" inputmode="decimal" aria-label="Offer A pre-money, $M" />
-            </label>
-            <label class="f">
-              <i>$</i>
-              <input id="b-pre" inputmode="decimal" aria-label="Offer B pre-money, $M" />
-            </label>
-          </div>
-          <div class="r">
-            <span>
-              Preference multiple
-              <small>1 means money back once</small>
-            </span>
-            <label class="f p">
-              <input id="a-mult" inputmode="decimal" aria-label="Offer A multiple" />
-              <i>x</i>
-            </label>
-            <label class="f p">
-              <input id="b-mult" inputmode="decimal" aria-label="Offer B multiple" />
-              <i>x</i>
-            </label>
-          </div>
-          <div class="r">
-            <span class="t" style="grid-template-columns: 1fr">
-              Participation
-              <small style="margin: 0">Does the investor share in the rest after the preference?</small>
-            </span>
-            <span class="t">
-              <select id="a-type" aria-label="Offer A participation"></select>
-              <select id="b-type" aria-label="Offer B participation"></select>
-            </span>
-          </div>
-          <div class="r" id="capRow">
-            <span>
-              Participation cap
-              <small>Total return, preference included</small>
-            </span>
-            <label class="f p">
-              <input id="a-cap" inputmode="decimal" aria-label="Offer A cap" />
-              <i>x</i>
-            </label>
-            <label class="f p">
-              <input id="b-cap" inputmode="decimal" aria-label="Offer B cap" />
-              <i>x</i>
-            </label>
-          </div>
-          <div class="r">
-            <span>
-              Option pool
-              <small>Of the company after the round</small>
-            </span>
-            <label class="f p">
-              <input id="a-pool" inputmode="decimal" aria-label="Offer A option pool, %" />
-              <i>%</i>
-            </label>
-            <label class="f p">
-              <input id="b-pool" inputmode="decimal" aria-label="Offer B option pool, %" />
-              <i>%</i>
-            </label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>The company</legend>
-          <div class="r one">
-            <span>Amount raised, $M</span>
-            <label class="f">
-              <i>$</i>
-              <input id="raise" inputmode="decimal" aria-label="Amount raised, $M" />
-            </label>
-          </div>
-          <div class="r one">
-            <span>Founders own today</span>
-            <label class="f p">
-              <input id="founders" inputmode="decimal" aria-label="Founders own today, %" />
-              <i>%</i>
-            </label>
-          </div>
-          <details id="more">
-            <summary>Earlier investors, debt and unissued options</summary>
-            <div class="r one">
-              <span>
-                Earlier preferred investors own
-                <small>Leave at 0 if none have a preference</small>
-              </span>
-              <label class="f p">
-                <input id="earlier" inputmode="decimal" aria-label="Earlier preferred investors own, %" />
-                <i>%</i>
-              </label>
+      <div class="cols">
+        <form class="in" id="form" autocomplete="off">
+          <p class="s m" style="margin-bottom: 8px">Start from an example, then type your own terms. Sample numbers.</p>
+          <div class="pre" id="presets"></div>
+          <fieldset>
+            <legend>The two offers</legend>
+            <div class="r hd">
+              <span></span>
+              <span class="A">Offer A</span>
+              <span class="B">Offer B</span>
             </div>
-            <div class="r one">
-              <span>
-                They invested, $M
-                <small>1x preference assumed</small>
-              </span>
+            <div class="r">
+              <span>Pre-money valuation</span>
               <label class="f">
                 <i>$</i>
-                <input id="einv" inputmode="decimal" aria-label="Earlier preferred invested, $M" />
+                <input id="a-pre" inputmode="decimal" aria-label="Offer A pre-money, $M" />
+              </label>
+              <label class="f">
+                <i>$</i>
+                <input id="b-pre" inputmode="decimal" aria-label="Offer B pre-money, $M" />
               </label>
             </div>
             <div class="r">
               <span>
-                New investor is paid
-                <small>Against earlier investors</small>
-              </span>
-              <select id="a-rank" aria-label="Offer A seniority"></select>
-              <select id="b-rank" aria-label="Offer B seniority"></select>
-            </div>
-            <div class="r one">
-              <span>
-                Debt and deal costs, $M
-                <small>Paid before any shareholder</small>
-              </span>
-              <label class="f">
-                <i>$</i>
-                <input id="ded" inputmode="decimal" aria-label="Debt and deal costs, $M" />
-              </label>
-            </div>
-            <div class="r one">
-              <span>
-                Pool granted by the sale
-                <small>Unissued options are cancelled</small>
+                Preference multiple
+                <small>1 means money back once</small>
               </span>
               <label class="f p">
-                <input id="granted" inputmode="decimal" aria-label="Pool granted by the sale, %" />
+                <input id="a-mult" inputmode="decimal" aria-label="Offer A multiple" />
+                <i>x</i>
+              </label>
+              <label class="f p">
+                <input id="b-mult" inputmode="decimal" aria-label="Offer B multiple" />
+                <i>x</i>
+              </label>
+            </div>
+            <div class="r">
+              <span class="t" style="grid-template-columns: 1fr">
+                Participation
+                <small style="margin: 0">Does the investor share in the rest after the preference?</small>
+              </span>
+              <span class="t">
+                <select id="a-type" aria-label="Offer A participation"></select>
+                <select id="b-type" aria-label="Offer B participation"></select>
+              </span>
+            </div>
+            <div class="r" id="capRow">
+              <span>
+                Participation cap
+                <small>Total return, preference included</small>
+              </span>
+              <label class="f p">
+                <input id="a-cap" inputmode="decimal" aria-label="Offer A cap" />
+                <i>x</i>
+              </label>
+              <label class="f p">
+                <input id="b-cap" inputmode="decimal" aria-label="Offer B cap" />
+                <i>x</i>
+              </label>
+            </div>
+            <div class="r">
+              <span>
+                Option pool
+                <small>Of the company after the round</small>
+              </span>
+              <label class="f p">
+                <input id="a-pool" inputmode="decimal" aria-label="Offer A option pool, %" />
+                <i>%</i>
+              </label>
+              <label class="f p">
+                <input id="b-pool" inputmode="decimal" aria-label="Offer B option pool, %" />
                 <i>%</i>
               </label>
             </div>
-          </details>
-          <p class="s m" id="rest" style="margin-top: 10px"></p>
-        </fieldset>
-      </form>
+          </fieldset>
+          <fieldset>
+            <legend>The company</legend>
+            <div class="r one">
+              <span>Amount raised, $M</span>
+              <label class="f">
+                <i>$</i>
+                <input id="raise" inputmode="decimal" aria-label="Amount raised, $M" />
+              </label>
+            </div>
+            <div class="r one">
+              <span>Founders own today</span>
+              <label class="f p">
+                <input id="founders" inputmode="decimal" aria-label="Founders own today, %" />
+                <i>%</i>
+              </label>
+            </div>
+            <details id="more">
+              <summary>Earlier investors, debt and unissued options</summary>
+              <div class="r one">
+                <span>
+                  Earlier preferred investors own
+                  <small>Leave at 0 if none have a preference</small>
+                </span>
+                <label class="f p">
+                  <input id="earlier" inputmode="decimal" aria-label="Earlier preferred investors own, %" />
+                  <i>%</i>
+                </label>
+              </div>
+              <div class="r one">
+                <span>
+                  They invested, $M
+                  <small>1x preference assumed</small>
+                </span>
+                <label class="f">
+                  <i>$</i>
+                  <input id="einv" inputmode="decimal" aria-label="Earlier preferred invested, $M" />
+                </label>
+              </div>
+              <div class="r">
+                <span>
+                  New investor is paid
+                  <small>Against earlier investors</small>
+                </span>
+                <select id="a-rank" aria-label="Offer A seniority"></select>
+                <select id="b-rank" aria-label="Offer B seniority"></select>
+              </div>
+              <div class="r one">
+                <span>
+                  Debt and deal costs, $M
+                  <small>Paid before any shareholder</small>
+                </span>
+                <label class="f">
+                  <i>$</i>
+                  <input id="ded" inputmode="decimal" aria-label="Debt and deal costs, $M" />
+                </label>
+              </div>
+              <div class="r one">
+                <span>
+                  Pool granted by the sale
+                  <small>Unissued options are cancelled</small>
+                </span>
+                <label class="f p">
+                  <input id="granted" inputmode="decimal" aria-label="Pool granted by the sale, %" />
+                  <i>%</i>
+                </label>
+              </div>
+            </details>
+            <p class="s m" id="rest" style="margin-top: 10px"></p>
+          </fieldset>
+        </form>
 
-      <div class="out">
-        <div id="say" aria-live="polite">
-          <strong></strong>
-          <span></span>
-        </div>
-        <div class="g">
-          <p class="cap" id="chcap">
-            What the founders receive under B compared with A, by sale price. Click the chart to move the price.
-          </p>
-          <svg id="ch" role="img" aria-label="Founders' proceeds, offer B minus offer A"></svg>
-          <div class="price">
-            <label for="px">Sale price</label>
-            <input type="range" id="px" min="0" max="1000" step="1" />
-            <label class="f" style="width: 120px">
-              <i>$</i>
-              <input id="exit" inputmode="decimal" aria-label="Sale price, $M" />
-            </label>
-            <span class="m">million</span>
+        <div class="out">
+          <div id="say" aria-live="polite">
+            <strong></strong>
+            <span></span>
+          </div>
+          <div class="g">
+            <p class="cap" id="chcap">
+              What the founders receive under B compared with A, by sale price. Click the chart to move the price.
+            </p>
+            <svg id="ch" role="img" aria-label="Founders' proceeds, offer B minus offer A"></svg>
+            <div class="price">
+              <label for="px">Sale price</label>
+              <input type="range" id="px" min="0" max="1000" step="1" />
+              <label class="f" style="width: 120px">
+                <i>$</i>
+                <input id="exit" inputmode="decimal" aria-label="Sale price, $M" />
+              </label>
+              <span class="m">million</span>
+            </div>
           </div>
         </div>
       </div>
@@ -380,10 +382,12 @@ const application = {
     }
 
     .tool {
+      padding-bottom: 44px;
+    }
+    .cols {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 26px;
-      padding-bottom: 44px;
     }
     #say {
       position: sticky;
@@ -415,7 +419,7 @@ const application = {
       order: 1;
     }
     .after {
-      order: 2;
+      margin-top: 44px;
     }
     #ch {
       display: block;
@@ -443,7 +447,7 @@ const application = {
       accent-color: var(--ink);
     }
     @media (min-width: 1000px) {
-      .tool {
+      .cols {
         grid-template-columns: 400px minmax(0, 1fr);
         gap: 40px;
         align-items: start;
@@ -467,9 +471,6 @@ const application = {
       }
       .g {
         margin-top: 18px;
-      }
-      .after {
-        grid-column: 1/-1;
       }
     }
 

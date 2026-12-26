@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import { meta } from "../../data";
+import { structureAssessmentSeo } from "../../data/structureAssessment.js";
+---
+
+<Base
+  title="Tools for Founders Raising a Round | MENADD"
+  description="Calculators and checks for founders raising a round: exit payouts under two term sheets, company structure, and investor readiness."
+  canonical="/tools/"
+  wide
+>
+  <h1>Tools</h1>
+  <p class="lede">Run the numbers before you sign.</p>
+  <div class="library-card-grid">
+    <a class="card library-card" href="/tools/liquidation-preference-calculator/">
+      <h3>Liquidation preference calculator</h3>
+      <p>Two term sheets side by side. What the founders receive at any sale price.</p>
+    </a>
+    <a class="card library-card" href="/assessment/structure/">
+      <h3>Structure and Ownership Assessment</h3>
+      <p>{structureAssessmentSeo.description}</p>
+    </a>
+    <a class="card library-card" href="/assessment/">
+      <h3>Investor Readiness Assessment</h3>
+      <p>{meta.assessment.description}</p>
+    </a>
+  </div>
+</Base>

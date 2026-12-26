@@ -6,6 +6,7 @@ export async function GET() {
   const paths = [
     "/",
     "/library/",
+    "/tools/",
     "/tools/liquidation-preference-calculator/",
     ...sections.map((section) => section.href),
     "/assessment/",
