@@ -33,6 +33,8 @@ Term sheet B pays a third more for the company.
 | Founders receive at a $100M sale | $55.3M | $56.8M |
 | Founders after a down round\* | 35.6% | 31.0% |
 
+Run your own two offers in the [liquidation preference calculator](/tools/liquidation-preference-calculator/).
+
 \*Next round: $4M at $8M pre-money.
 
 ## What the numbers say

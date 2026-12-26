@@ -1,0 +1,678 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data";
+
+const title = "Liquidation Preference Calculator: Compare Two Term Sheets | MENADD";
+const description = "Compare two term sheets side by side. See what founders receive at any sale price, where the better offer changes, and what each preference term costs.";
+const application = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Liquidation preference calculator",
+  url: new URL(Astro.url.pathname, site.url).href,
+  description,
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+  author: { "@id": "https://menadd.com/about/#gennady" }
+};
+---
+
+<Base {title} {description} wide personJsonLd>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(application)} />
+  <div class="liquidation">
+    <div class="top">
+      <h1>Liquidation preference calculator</h1>
+      <p>
+        Put two term sheets side by side. See what the founders receive when the company is sold, and the price at which the
+        better offer changes.
+      </p>
+    </div>
+
+    <div class="tool">
+      <form class="in" id="form" autocomplete="off">
+        <p class="s m" style="margin-bottom: 8px">Start from an example, then type your own terms. Sample numbers.</p>
+        <div class="pre" id="presets"></div>
+        <fieldset>
+          <legend>The two offers</legend>
+          <div class="r hd">
+            <span></span>
+            <span class="A">Offer A</span>
+            <span class="B">Offer B</span>
+          </div>
+          <div class="r">
+            <span>Pre-money valuation</span>
+            <label class="f">
+              <i>$</i>
+              <input id="a-pre" inputmode="decimal" aria-label="Offer A pre-money, $M" />
+            </label>
+            <label class="f">
+              <i>$</i>
+              <input id="b-pre" inputmode="decimal" aria-label="Offer B pre-money, $M" />
+            </label>
+          </div>
+          <div class="r">
+            <span>
+              Preference multiple
+              <small>1 means money back once</small>
+            </span>
+            <label class="f p">
+              <input id="a-mult" inputmode="decimal" aria-label="Offer A multiple" />
+              <i>x</i>
+            </label>
+            <label class="f p">
+              <input id="b-mult" inputmode="decimal" aria-label="Offer B multiple" />
+              <i>x</i>
+            </label>
+          </div>
+          <div class="r">
+            <span class="t" style="grid-template-columns: 1fr">
+              Participation
+              <small style="margin: 0">Does the investor share in the rest after the preference?</small>
+            </span>
+            <span class="t">
+              <select id="a-type" aria-label="Offer A participation"></select>
+              <select id="b-type" aria-label="Offer B participation"></select>
+            </span>
+          </div>
+          <div class="r" id="capRow">
+            <span>
+              Participation cap
+              <small>Total return, preference included</small>
+            </span>
+            <label class="f p">
+              <input id="a-cap" inputmode="decimal" aria-label="Offer A cap" />
+              <i>x</i>
+            </label>
+            <label class="f p">
+              <input id="b-cap" inputmode="decimal" aria-label="Offer B cap" />
+              <i>x</i>
+            </label>
+          </div>
+          <div class="r">
+            <span>
+              Option pool
+              <small>Of the company after the round</small>
+            </span>
+            <label class="f p">
+              <input id="a-pool" inputmode="decimal" aria-label="Offer A option pool, %" />
+              <i>%</i>
+            </label>
+            <label class="f p">
+              <input id="b-pool" inputmode="decimal" aria-label="Offer B option pool, %" />
+              <i>%</i>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>The company</legend>
+          <div class="r one">
+            <span>Amount raised, $M</span>
+            <label class="f">
+              <i>$</i>
+              <input id="raise" inputmode="decimal" aria-label="Amount raised, $M" />
+            </label>
+          </div>
+          <div class="r one">
+            <span>Founders own today</span>
+            <label class="f p">
+              <input id="founders" inputmode="decimal" aria-label="Founders own today, %" />
+              <i>%</i>
+            </label>
+          </div>
+          <details id="more">
+            <summary>Earlier investors, debt and unissued options</summary>
+            <div class="r one">
+              <span>
+                Earlier preferred investors own
+                <small>Leave at 0 if none have a preference</small>
+              </span>
+              <label class="f p">
+                <input id="earlier" inputmode="decimal" aria-label="Earlier preferred investors own, %" />
+                <i>%</i>
+              </label>
+            </div>
+            <div class="r one">
+              <span>
+                They invested, $M
+                <small>1x preference assumed</small>
+              </span>
+              <label class="f">
+                <i>$</i>
+                <input id="einv" inputmode="decimal" aria-label="Earlier preferred invested, $M" />
+              </label>
+            </div>
+            <div class="r">
+              <span>
+                New investor is paid
+                <small>Against earlier investors</small>
+              </span>
+              <select id="a-rank" aria-label="Offer A seniority"></select>
+              <select id="b-rank" aria-label="Offer B seniority"></select>
+            </div>
+            <div class="r one">
+              <span>
+                Debt and deal costs, $M
+                <small>Paid before any shareholder</small>
+              </span>
+              <label class="f">
+                <i>$</i>
+                <input id="ded" inputmode="decimal" aria-label="Debt and deal costs, $M" />
+              </label>
+            </div>
+            <div class="r one">
+              <span>
+                Pool granted by the sale
+                <small>Unissued options are cancelled</small>
+              </span>
+              <label class="f p">
+                <input id="granted" inputmode="decimal" aria-label="Pool granted by the sale, %" />
+                <i>%</i>
+              </label>
+            </div>
+          </details>
+          <p class="s m" id="rest" style="margin-top: 10px"></p>
+        </fieldset>
+      </form>
+
+      <div class="out">
+        <div id="say" aria-live="polite">
+          <strong></strong>
+          <span></span>
+        </div>
+        <div class="g">
+          <p class="cap" id="chcap">
+            What the founders receive under B compared with A, by sale price. Click the chart to move the price.
+          </p>
+          <svg id="ch" role="img" aria-label="Founders' proceeds, offer B minus offer A"></svg>
+          <div class="price">
+            <label for="px">Sale price</label>
+            <input type="range" id="px" min="0" max="1000" step="1" />
+            <label class="f" style="width: 120px">
+              <i>$</i>
+              <input id="exit" inputmode="decimal" aria-label="Sale price, $M" />
+            </label>
+            <span class="m">million</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="after">
+        <div class="two">
+          <div>
+            <h2 id="whoh"></h2>
+            <div id="who"></div>
+            <div class="tools">
+              <button class="ghost" id="copy" type="button">Copy the result</button>
+              <button class="ghost" id="share" type="button">Copy link to this comparison</button>
+              <span class="s m" id="copied" role="status"></span>
+            </div>
+          </div>
+          <div>
+            <h2>What to take to the table</h2>
+            <p class="s m" id="askn"></p>
+            <div id="asks"></div>
+            <div class="eq" id="eq"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <section>
+        <div class="two">
+          <div>
+            <h2>How a liquidation preference works</h2>
+            <p>
+              A liquidation preference decides who is paid first when the company is sold. The investor takes the agreed
+              multiple of the investment before founders, employees and other common shareholders receive anything.
+            </p>
+            <p>
+              <b>Non-participating.</b>
+              The investor chooses. Take the preference, or convert to common shares and take the ownership percentage.
+              Never both.
+            </p>
+            <p>
+              <b>Participating.</b>
+              The investor takes the preference and then shares in what is left. A cap limits the total. Without a cap, the
+              investor is paid twice whenever anything is left after the preference.
+            </p>
+          </div>
+          <div>
+            <h2>A worked example</h2>
+            <p>
+              A company raises $3M. Founders hold 85% before the round. Offer A is $9M pre-money with a 1x non-participating
+              preference. Offer B is $12M pre-money with 1.5x participating. Both carve a 10% option pool out of the
+              pre-money.
+            </p>
+            <p>
+              Offer B leaves the founders with 59.5% against 55.3%. At a $15M sale it pays them $6.2M against $8.3M. Offer B
+              wins only above a $63M sale.
+            </p>
+            <p>
+              <a href="/library/ownership/two-term-sheets/">
+                Read the full comparison, with control and anti-dilution terms
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>What this calculator leaves out</h2>
+        <p>
+          It assumes one sale, paid in cash, with no further rounds after this one. It does not model cumulative dividends,
+          option strike prices, tax, earn-outs or escrow. Each of these can move the founders' number.
+        </p>
+        <p>
+          It covers payout only. Board seats, vetoes, anti-dilution and drag-along sit outside this result, and they can
+          cost more than the preference does.
+        </p>
+        <p class="m s">
+          Everything is calculated in your browser. Nothing you type is stored or sent. General information, not legal, tax
+          or investment advice.
+        </p>
+      </section>
+      <section>
+        <h2>A term sheet is on the table?</h2>
+        <p>Send me what is in front of you. I read every enquiry myself.</p>
+        <a class="go" href="/start/">Start a conversation</a>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import "../../lib/liquidation/calculator.js";
+</script>
+
+<!-- Keep generated chart, preset and payout elements inside the same scope. -->
+<style is:global>
+  .liquidation {
+    --ink: var(--text);
+    --a: var(--accent);
+    --b: #a8431a;
+    --panel: #fff;
+    --btn: var(--text);
+    --btnt: #fff;
+    font: 17px/1.6 var(--serif);
+    * {
+      min-width: 0;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.08;
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+    h2 {
+      font-size: 26px;
+      line-height: 1.2;
+      margin: 0 0 14px;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 18px;
+      line-height: 1.3;
+      margin: 0 0 6px;
+      font-weight: 600;
+    }
+    p {
+      margin: 0 0 14px;
+      max-width: 68ch;
+    }
+    .m {
+      color: var(--muted);
+    }
+    .s {
+      font: 14px/1.5 var(--sans);
+    }
+    a {
+      color: var(--a);
+    }
+    .A {
+      color: var(--a);
+    }
+    .B {
+      color: var(--b);
+    }
+    section {
+      padding-block: 44px;
+      border-top: 1px solid var(--rule);
+    }
+    button,
+    select,
+    input {
+      font: 16px/1.2 var(--sans);
+      color: var(--ink);
+    }
+    :focus-visible {
+      outline: 3px solid var(--a);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .go {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 18px;
+      background: var(--btn);
+      color: var(--btnt);
+      border: 0;
+      border-radius: 4px;
+      text-decoration: none;
+      font: 16px var(--sans);
+      cursor: pointer;
+    }
+    .top {
+      padding-block: 0 22px;
+    }
+    .top p {
+      color: var(--muted);
+      font-size: 19px;
+      margin: 0;
+    }
+
+    .tool {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+      padding-bottom: 44px;
+    }
+    #say {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--bg);
+      padding: 12px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+    #say strong {
+      display: block;
+      font-size: clamp(20px, 2.6vw, 27px);
+      line-height: 1.22;
+      font-weight: 600;
+    }
+    #say span {
+      font: 14px/1.45 var(--sans);
+      color: var(--muted);
+      display: block;
+      margin-top: 5px;
+    }
+    .out {
+      display: contents;
+    }
+    .out > * {
+      order: 0;
+    }
+    .in {
+      order: 1;
+    }
+    .after {
+      order: 2;
+    }
+    #ch {
+      display: block;
+      width: 100%;
+      height: 300px;
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+    .cap {
+      font: 14px/1.45 var(--sans);
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .price {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+      font: 16px var(--sans);
+      margin-top: 10px;
+    }
+    .price input[type="range"] {
+      flex: 1 1 200px;
+      height: 44px;
+      accent-color: var(--ink);
+    }
+    @media (min-width: 1000px) {
+      .tool {
+        grid-template-columns: 400px minmax(0, 1fr);
+        gap: 40px;
+        align-items: start;
+      }
+      .out {
+        display: block;
+      }
+      .in {
+        order: 0;
+      }
+      .out {
+        position: sticky;
+        top: 0;
+      }
+      #say {
+        position: static;
+        padding-top: 0;
+      }
+      #ch {
+        height: 340px;
+      }
+      .g {
+        margin-top: 18px;
+      }
+      .after {
+        grid-column: 1/-1;
+      }
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 24px;
+    }
+    legend {
+      font: 600 19px var(--serif);
+      padding: 0 0 8px;
+    }
+    .r {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 116px 116px;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+      border-top: 1px solid var(--rule);
+      font: 15px/1.3 var(--sans);
+    }
+    .r.one {
+      grid-template-columns: minmax(0, 1fr) 116px;
+    }
+    .r small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .r.hd {
+      border: 0;
+      font-weight: 600;
+    }
+    .f {
+      position: relative;
+      display: block;
+    }
+    .f input,
+    select {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--muted);
+      border-radius: 4px;
+      background: var(--panel);
+      padding: 0 10px;
+    }
+    .f input {
+      padding-inline: 24px 10px;
+      text-align: right;
+    }
+    .f.p input {
+      padding-inline: 10px 28px;
+    }
+    .f i {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      font-style: normal;
+      color: var(--muted);
+      line-height: 20px;
+    }
+    .f.p i {
+      left: auto;
+      right: 10px;
+    }
+    .f input[aria-invalid="true"] {
+      border: 2px solid var(--b);
+    }
+    select {
+      padding: 0 4px;
+      font-size: 16px;
+    }
+    .t {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+    .pre {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pre button {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--muted);
+      border-radius: 4px;
+      background: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .pre button[aria-pressed="true"] {
+      background: var(--btn);
+      color: var(--btnt);
+      border-color: var(--btn);
+    }
+    details summary {
+      cursor: pointer;
+      font: 600 16px var(--sans);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    summary::before {
+      content: "+";
+      width: 22px;
+      font-size: 20px;
+    }
+    [open] > summary::before {
+      content: "\2212";
+    }
+    @media (max-width: 480px) {
+      .r {
+        grid-template-columns: minmax(0, 1fr) 98px 98px;
+      }
+      .r.one {
+        grid-template-columns: minmax(0, 1fr) 98px;
+      }
+    }
+
+    .two {
+      display: grid;
+      gap: 36px;
+    }
+    @media (min-width: 900px) {
+      .two {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 56px;
+      }
+    }
+    .h {
+      padding: 11px 0;
+      border-top: 1px solid var(--rule);
+      font: 15px/1.35 var(--sans);
+    }
+    .h > b {
+      display: block;
+      margin-bottom: 5px;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) 116px;
+      gap: 8px;
+      align-items: center;
+      margin: 3px 0;
+    }
+    .bar div {
+      height: 16px;
+      background: var(--rule);
+    }
+    .bar div i {
+      display: block;
+      height: 100%;
+    }
+    .bar span:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .ask {
+      border-top: 1px solid var(--rule);
+      padding: 14px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 16px;
+    }
+    .ask p {
+      grid-column: 1/-1;
+      margin: 0;
+      font-size: 16px;
+    }
+    .ask strong {
+      font: 600 18px var(--sans);
+      white-space: nowrap;
+    }
+    .eq {
+      margin-top: 22px;
+      border: 1px solid var(--ink);
+      padding: 18px 20px;
+    }
+    .eq p {
+      margin: 0;
+    }
+    .eq p + p {
+      margin-top: 8px;
+    }
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+    }
+    .ghost {
+      min-height: 44px;
+      padding: 0 16px;
+      background: none;
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  }
+</style>
