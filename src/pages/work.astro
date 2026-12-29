@@ -2,16 +2,16 @@
 import Base from "../layouts/Base.astro";
 import RecapChart from "../components/RecapChart.astro";
 
-const title = "Work | Financing, Finance, Structure | MENADD";
+const title = "Fractional CFO, Startup Finance and Structuring | MENADD";
 const description =
-  "What I work on with founders between pre-seed and Series A: structure and ownership, finance, a financing decision, a move across borders.";
+  "For founders between pre-seed and Series A. Ownership and structure, the finance function, cash gaps, term sheets and moves across borders.";
 ---
 
 <Base title={title} description={description} canonical="/work/" ogImage="/og/shared.jpg" ogImageAlt="Gennady Shafir, CFO and board advisor" wide>
   <div class="work-page twelve-column-grid">
     <section class="work-intro">
       <h1>What I work on</h1>
-      <p class="lede">Founders usually come to me in one of four situations between pre-seed and Series A. The work starts with the documents and the numbers. It ends with a decision you can defend to an investor.</p>
+      <p class="lede">Founders usually come to me in one of five situations between pre-seed and Series A. The work starts with the documents and the numbers. It ends with a decision you can defend, a structure that works or a finance function that runs.</p>
       <div class="work-stage-map">
         <table>
           <thead>
@@ -20,8 +20,9 @@ const description =
           <tbody>
             <tr><td>Pre-seed</td><td>Founder split and vesting. First SAFEs. Which entity to raise into.</td><td><a href="#structure">Structure</a></td></tr>
             <tr><td>Seed</td><td>ESOP. IP ownership. A cap table that matches the documents. Cash reporting.</td><td><a href="#structure">Structure</a>, <a href="#finance">Finance</a></td></tr>
-            <tr><td>Towards Series A</td><td>The model. The data room. The term sheet and board terms.</td><td><a href="#finance">Finance</a>, <a href="#financing">Financing</a></td></tr>
+            <tr><td>Towards Series A</td><td>The model. The data room. The term sheet and board terms.</td><td><a href="#finance">Finance</a>, <a href="#financing">Term sheet</a></td></tr>
             <tr><td>Any stage</td><td>A holding or a headquarters that has to move.</td><td><a href="#border">Borders</a></td></tr>
+            <tr><td>Any stage</td><td>Cash is running short.</td><td><a href="#cash">Cash</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -29,7 +30,7 @@ const description =
 
     <div class="work-sections">
       <section id="structure">
-        <h2>Structure and ownership</h2>
+        <h2>Ownership and company structure</h2>
         <p><strong>When:</strong> Before the first priced round, or when diligence is close.</p>
         <p>Operational is not the same as investable. A structure built for licensing, banking and invoicing rarely answers an investor's questions.</p>
         <ul>
@@ -43,24 +44,38 @@ const description =
       </section>
 
       <section id="finance">
-        <h2>Finance the company has outgrown</h2>
-        <p><strong>When:</strong> Revenue is real and the founder still runs cash in a spreadsheet.</p>
+        <h2>Running the finance function</h2>
+        <p><strong>When:</strong> Revenue is real and the founder is still the CFO.</p>
         <ul>
-          <li>Weekly cash and runway reporting from bank and accounting data, with a clear view of upcoming payments and funding gaps. Simple AI tools do the assembly, so it runs without a finance team.</li>
-          <li>The metrics an investor will recalculate anyway.</li>
+          <li>Weekly cash and runway reporting from bank and accounting data.</li>
+          <li>Management accounts, budgets and forecasts.</li>
           <li>The financial model, the part of this work I have done most: assumptions an investor can test, scenarios the board can run the company on.</li>
+          <li>The metrics an investor will recalculate anyway.</li>
           <li>Board and investor reporting on a fixed rhythm.</li>
+          <li>The accounting function, in-house or outsourced. Banking, audits and tax filings.</li>
           <li>The data room and the diligence answers.</li>
         </ul>
+        <p>As CFO I have built the accounting function, opened the bank accounts and taken companies through audits. None of this shows in a pitch deck. All of it decides whether the company reaches the next round.</p>
         <p><strong>You get:</strong> Numbers produced every week, not rebuilt for every investor meeting. This is ongoing work inside the team, not a report.</p>
-        <div class="work-detail">
-          <p class="eyebrow">Across several companies</p>
-          <p>As CFO I have run cash through ordinary months and through cash gaps. I have set up management accounts, opened the bank accounts, arranged credit lines and factoring, negotiated favourable payment terms with large customers, and taken companies through audits and tax filings. I have built the accounting function, in-house or outsourced. None of this shows in a pitch deck. All of it decides whether the company reaches the next round.</p>
-        </div>
+      </section>
+
+      <section id="cash">
+        <h2>When cash is tight</h2>
+        <p><strong>When:</strong> The round is late, customers pay late, or growth burns more than planned.</p>
+        <p>As CFO I have taken companies through cash gaps more than once. The rules do not change.</p>
+        <ul>
+          <li>Know exactly what can be paid, to whom and when. Update the forecast every week.</li>
+          <li>Never promise a payment date you cannot meet.</li>
+          <li>Protect a minimum cash balance for critical payments.</li>
+          <li>Negotiate earlier payment and better terms with customers.</li>
+          <li>Use factoring and credit lines where the business can carry them.</li>
+          <li>Stay in constant contact with suppliers. Renegotiate the schedule before a payment is missed.</li>
+        </ul>
+        <p><strong>You get:</strong> The size of the gap, the time you have, and what extends it.</p>
       </section>
 
       <section id="financing">
-        <h2>A financing decision</h2>
+        <h2>Before you sign a term sheet</h2>
         <p><strong>When:</strong> A term sheet, a new convertible, a bridge or a down round is on the table.</p>
         <p>The terms look reasonable one by one. Their combined effect shows up two rounds later.</p>
         <ul>
@@ -76,7 +91,7 @@ const description =
       </section>
 
       <section id="border">
-        <h2>A move across borders</h2>
+        <h2>Moving across borders</h2>
         <p><strong>When:</strong> The holding, the headquarters or the investors sit in a different country from the business.</p>
         <ul>
           <li>The target structure, designed from the capital stack backwards: ADGM, DIFC, Luxembourg or the BVI.</li>
@@ -84,7 +99,7 @@ const description =
           <li>Banking and tax, checked with advisers in each jurisdiction.</li>
           <li>The advisers themselves, coordinated until the structure is in place.</li>
         </ul>
-        <p><strong>You get:</strong> The target structure on paper, the order in which IP, contracts, people and cash move, and the advisers coordinated until it is in place.</p>
+        <p><strong>You get:</strong> A target structure your counsel, your bank and your next investor can review, and one person running the move.</p>
       </section>
 
       <section>
@@ -99,7 +114,7 @@ const description =
 
       <section>
         <h2>Ways to work together</h2>
-        <p><strong>Inside the team.</strong> A senior finance role alongside the founder, for as long as the company needs it.</p>
+        <p><strong>Inside the team.</strong> Interim or fractional CFO alongside the founder, for as long as the company needs it.</p>
         <p><strong>On the board.</strong> A board or advisory seat, with ownership and control kept in the room at every decision.</p>
         <p><strong>One defined piece of work.</strong> A structure audit, a finance setup or a term sheet analysis. Scope and fee agreed before you commit.</p>
       </section>
