@@ -12,6 +12,7 @@ const description = "CFO and board advisor working between the UAE, London and L
 const situations = [
   { title: "A term sheet is on the table.", body: "The headline valuation is the easy part. I model what the terms do to ownership, control and the next round, before you sign.", href: "/work/#financing" },
   { title: "The company has outgrown its finance.", body: "Revenue is real. Cash planning, reporting and investor conversations still sit with the founder. You need a senior operator in the team, and a full-time CFO is a year away.", href: "/work/#finance" },
+  { title: "Cash is running short.", body: "The round is late or customers pay late. Suppliers are calling. You need to know what can be paid, and when.", href: "/work/#cash" },
   { title: "The structure will not survive diligence.", body: "The round closes into the wrong entity. The IP sits somewhere else. Equity was promised and never issued. By the time this shows up in diligence, it is already expensive.", href: "/work/#structure" },
   { title: "The company is crossing a border.", body: "Into ADGM or DIFC, under a Luxembourg holding or a BVI holdco. The structure has to work for banking, for tax and for the next investor at the same time.", href: "/work/#border" },
   { title: "You are an investor.", body: "A portfolio company is growing faster than its finance and governance. You want someone on the operating side who reports the way an investor expects.", href: "/investors/" }
@@ -120,3 +121,9 @@ const featuredArticles = wantedTitles.map((articleTitle) => articles.find(({ dat
     <SubscribeForm sourcePage="/" />
   </div>
 </Base>
+
+<style>
+  .situation-card:last-child {
+    grid-column: auto;
+  }
+</style>
